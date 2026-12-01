@@ -295,6 +295,32 @@
   .visit-history-table{width:100%;border-collapse:collapse;font-size:.9rem}
   .visit-history-table th,.visit-history-table td{text-align:left;padding:9px 7px;border-bottom:1px solid #8883;overflow-wrap:anywhere}
   .visit-history-muted{font-size:.85rem;opacity:.75}
+
+  /* Games section */
+  .games-section { margin-top: 24px; }
+  .games-intro { margin: -5px 0 12px; color: var(--text-soft); font-size: .9rem; }
+  .games-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .game-card {
+    display: flex; align-items: center; gap: 12px; min-width: 0;
+    padding: 14px; border: 1px solid var(--border); border-radius: 12px;
+    background: var(--card); color: var(--text); text-decoration: none;
+    box-shadow: 0 3px 12px rgba(58, 36, 50, .04);
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .game-card:hover, .game-card:focus-visible {
+    transform: translateY(-2px); border-color: var(--accent);
+    box-shadow: 0 6px 16px rgba(58, 36, 50, .09); outline: none;
+  }
+  .game-icon {
+    width: 48px; height: 48px; flex: 0 0 48px; display: flex;
+    align-items: center; justify-content: center; border-radius: 12px;
+    background: var(--accent-soft); font-size: 25px;
+  }
+  .game-card-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 4px; }
+  .game-card-copy strong { font-family: 'Fraunces', serif; font-size: 1.08rem; font-weight: 600; }
+  .game-card-copy span { color: var(--text-soft); font-size: .82rem; line-height: 1.35; }
+  .game-open { color: var(--accent); font-size: 1.25rem; font-weight: 700; padding: 0 3px; }
+  @media (min-width: 440px) { .games-grid { grid-template-columns: 1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -475,6 +501,31 @@
       <p class="sticker-hint" id="stickerHint">Bir sticker seç, sonra tuvale dokunarak yapıştır. Sticker fırçasını açarsan sürükleyerek stickerlarla çizim yapabilirsin. Kendi resmini de sticker olarak yükleyebilirsin.</p>
     </div>
   </div>
+
+  <!-- Oyunlar: harici oyun sitelerine güvenli bağlantılar -->
+  <section class="games-section" aria-labelledby="gamesTitle">
+    <hr class="divider">
+    <h2 id="gamesTitle">Oyunlar 🎮</h2>
+    <p class="games-intro">Birlikte biraz eğlenmeye ne dersiniz?</p>
+    <div class="games-grid">
+      <a class="game-card" href="https://coskunhalil.github.io/uno/" target="_blank" rel="noopener noreferrer" aria-label="UNO oyununu yeni sekmede aç">
+        <span class="game-icon" aria-hidden="true">🃏</span>
+        <span class="game-card-copy">
+          <strong>UNO</strong>
+          <span>Renkleri eşleştir, kartlarını bitir!</span>
+        </span>
+        <span class="game-open" aria-hidden="true">↗</span>
+      </a>
+      <a class="game-card" href="https://coskunhalil.github.io/hockey/" target="_blank" rel="noopener noreferrer" aria-label="Air Hockey oyununu yeni sekmede aç">
+        <span class="game-icon" aria-hidden="true">🏒</span>
+        <span class="game-card-copy">
+          <strong>Air Hockey</strong>
+          <span>Karşı karşıya gelin, en çok golü atın!</span>
+        </span>
+        <span class="game-open" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
 </div>
 
 <div class="modal-back" id="moodModalBack">
