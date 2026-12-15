@@ -321,6 +321,29 @@
   .game-card-copy span { color: var(--text-soft); font-size: .82rem; line-height: 1.35; }
   .game-open { color: var(--accent); font-size: 1.25rem; font-weight: 700; padding: 0 3px; }
   @media (min-width: 440px) { .games-grid { grid-template-columns: 1fr 1fr; } }
+
+  /* Sessiz Ayın Fragmanı */
+  .film-modal-back { position:fixed; inset:0; z-index:1200; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(20,12,18,.88); backdrop-filter:blur(9px); }
+  .film-modal-back.open { display:flex; }
+  .film-modal { width:min(100%,520px); max-height:94dvh; overflow:auto; position:relative; padding:28px 20px 20px; border:1px solid rgba(255,255,255,.16); border-radius:22px; color:#fff; text-align:center; background:linear-gradient(155deg,#382331,#1c1722 75%); box-shadow:0 24px 80px rgba(0,0,0,.4); }
+  .film-close { position:absolute; top:10px; right:12px; border:0; background:rgba(255,255,255,.1); color:#fff; width:36px; height:36px; border-radius:50%; font-size:25px; cursor:pointer; }
+  .film-kicker { color:#e8c79d; font-size:.68rem; letter-spacing:.22em; font-weight:700; margin:2px 0 8px; }
+  .film-title { margin:0; color:#f7dfc1; font-family:'Fraunces',serif; font-size:1.8rem; font-weight:500; }
+  .film-sub { margin:8px 0 16px; color:#dfcbd2; font-size:.9rem; }
+  .film-stage { width:100%; aspect-ratio:4/3; min-height:190px; display:flex; align-items:center; justify-content:center; overflow:hidden; border-radius:14px; background:linear-gradient(135deg,#59404f,#29212d); border:1px solid rgba(255,255,255,.13); }
+  .film-stage img { width:100%; height:100%; object-fit:contain; opacity:0; transition:opacity .65s ease; }
+  .film-stage img.visible { opacity:1; }
+  .film-empty { padding:28px; color:#ead9df; line-height:1.6; }
+  .film-caption { min-height:24px; margin:12px 0 10px; color:#f3e3d0; font-family:'Fraunces',serif; font-size:1.02rem; }
+  .film-progress { display:flex; gap:5px; margin:0 0 14px; }
+  .film-progress span { flex:1; height:3px; border-radius:9px; background:rgba(255,255,255,.2); overflow:hidden; }
+  .film-progress span.active { background:#e8c79d; }
+  .film-controls { display:flex; align-items:center; justify-content:center; gap:12px; }
+  .film-controls button { min-width:42px; min-height:38px; padding:7px 14px; border:1px solid rgba(255,255,255,.2); border-radius:22px; background:rgba(255,255,255,.09); color:#fff; font:inherit; cursor:pointer; }
+  .film-controls #filmPlayPause { min-width:112px; color:#30202a; background:#e8c79d; border-color:#e8c79d; font-weight:700; }
+  .film-footer { margin-top:16px; color:#c9b5bf; font-size:.72rem; }
+  @media (prefers-reduced-motion: reduce) { .film-stage img { transition:none; } }
+
 </style>
 </head>
 <body>
@@ -370,6 +393,7 @@
       <span id="milestoneStart">0. Ay Tamamlandı</span>
       <span id="milestoneEnd">%0 Tamamlandı</span>
     </div>
+    <button type="button" id="replayMonthTrailer" class="surprise-btn" hidden style="width:100%; margin-top:12px; padding:9px 12px; border:1px solid var(--border); border-radius:9px; font:inherit; font-weight:700; cursor:pointer;">🎬 Son Ayın Fragmanını Tekrar İzle</button>
   </div>
 
   <hr class="divider">
@@ -532,14 +556,6 @@
         </span>
         <span class="game-open" aria-hidden="true">↗</span>
       </a>
-      <a class="game-card" href="https://coskunhalil.github.io/hangman/" target="_blank" rel="noopener noreferrer" aria-label="Adam Asmaca oyununu yeni sekmede aç">
-        <span class="game-icon" aria-hidden="true">🔤</span>
-        <span class="game-card-copy">
-          <strong>Adam Asmaca</strong>
-          <span>Gizli kelimeyi harfleri tahmin ederek bul!</span>
-        </span>
-        <span class="game-open" aria-hidden="true">↗</span>
-      </a>
     </div>
   </section>
 </div>
@@ -667,15 +683,23 @@
   <img id="lightboxImg" class="lightbox-img" src="" alt="Büyük Anı Fotoğrafı">
 </div>
 
-<div class="modal-back" id="milestoneModalBack">
-  <div class="modal" style="text-align: center;">
-    <h3 id="milestoneModalTitle" style="color:var(--accent);">🎉 Ay Dönümümüz! 🎉</h3>
-    <p id="milestoneModalSub" style="font-size:0.95rem; color:var(--text-soft); margin-bottom:14px;"></p>
-    <div id="milestoneModalPhotos" style="display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; max-height: 220px; justify-content: center; flex-wrap: wrap;"></div>
-    <div class="row" style="justify-content: center; margin-top: 16px;">
-      <button class="save" id="closeMilestoneModal">İyi ki Varsın 💖</button>
+<div class="film-modal-back" id="milestoneModalBack" role="dialog" aria-modal="true" aria-labelledby="milestoneModalTitle">
+  <section class="film-modal">
+    <button class="film-close" id="closeMilestoneModal" type="button" aria-label="Fragmanı kapat">×</button>
+    <div class="film-kicker">BİZİM HİKÂYEMİZ</div>
+    <h3 class="film-title" id="milestoneModalTitle">🎬 Ayın Fragmanı</h3>
+    <p class="film-sub" id="milestoneModalSub"></p>
+    <div class="film-stage" id="milestoneModalPhotos">
+      <div class="film-empty">Bu ayın fotoğrafları burada birikecek. 💗</div>
     </div>
-  </div>
+    <div class="film-caption" id="filmCaption">Birlikte biriktirdiğimiz güzel anlar…</div>
+    <div class="film-progress" id="filmProgress" aria-label="Fragman ilerlemesi"></div>
+    <div class="film-controls">
+      <button type="button" id="filmPrev" aria-label="Önceki fotoğraf">‹</button>
+      <button type="button" id="filmPlayPause">Duraklat</button>
+      <button type="button" id="filmNext" aria-label="Sonraki fotoğraf">›</button>
+    </div>
+  </section>
 </div>
 
 <div class="visit-history-modal" id="visitHistoryModal" role="dialog" aria-modal="true" aria-labelledby="visitHistoryTitle">
@@ -869,6 +893,7 @@
       mood2: 'Mutlu 😊'
     };
     let diary = [];
+    let diaryLoaded = false;
     let bucketList = [];
     let pendingDeleteType = null;
     let pendingDeleteId = null;
@@ -919,50 +944,111 @@
       }
     }
 
-    function openMilestoneModal(monthNum) {
-      document.getElementById('milestoneModalTitle').textContent = `🎉 ${monthNum}. Ayımız Kutlu Olsun! 🎉`;
-      document.getElementById('milestoneModalSub').textContent = `Birlikte ${monthNum} harika ay geçirdik. Nice mutlu anılarımıza!`;
-      
-      const photosContainer = document.getElementById('milestoneModalPhotos');
-      photosContainer.innerHTML = '';
-      
-      const allPhotos = [];
-      if (settings.photo1) allPhotos.push({ url: settings.photo1, title: 'Profil 1' });
-      if (settings.photo2) allPhotos.push({ url: settings.photo2, title: 'Profil 2' });
-      
-      diary.forEach(item => {
-        if (item.photo) {
-          allPhotos.push({
-            url: item.photo,
-            title: `${item.author || ''} - ${item.date || ''}`
-          });
-        }
-      });
+    let filmPhotos = [];
+    let filmIndex = 0;
+    let filmTimer = null;
+    let filmPlaying = false;
 
-      if (allPhotos.length > 0) {
-        allPhotos.forEach(item => {
-          const img = document.createElement('img');
-          img.src = item.url;
-          img.title = item.title;
-          img.style.cssText = 'width: 90px; height: 90px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; transition: transform 0.2s;';
-          img.onmouseover = () => { img.style.transform = 'scale(1.06)'; };
-          img.onmouseout = () => { img.style.transform = 'scale(1)'; };
-          img.onclick = () => openLightbox(item.url);
-          photosContainer.appendChild(img);
-        });
+    function getMonthBoundary(startDate, offset) {
+      const year = startDate.getFullYear();
+      const month = startDate.getMonth() + offset;
+      const day = startDate.getDate();
+      const firstOfTargetMonth = new Date(year, month, 1);
+      const lastDay = new Date(firstOfTargetMonth.getFullYear(), firstOfTargetMonth.getMonth() + 1, 0).getDate();
+      return new Date(firstOfTargetMonth.getFullYear(), firstOfTargetMonth.getMonth(), Math.min(day, lastDay));
+    }
+
+    function stopFilm() {
+      if (filmTimer) clearInterval(filmTimer);
+      filmTimer = null;
+      filmPlaying = false;
+      const button = document.getElementById('filmPlayPause');
+      if (button) button.textContent = 'Oynat';
+    }
+
+    function showFilmPhoto(index) {
+      if (!filmPhotos.length) return;
+      filmIndex = (index + filmPhotos.length) % filmPhotos.length;
+      const stage = document.getElementById('milestoneModalPhotos');
+      const photo = filmPhotos[filmIndex];
+      stage.innerHTML = '';
+      const img = document.createElement('img');
+      img.src = photo.url;
+      img.alt = photo.caption || 'Ayın anısı';
+      img.onload = () => img.classList.add('visible');
+      img.onerror = () => { img.alt = 'Bu fotoğraf şu anda yüklenemedi.'; };
+      stage.appendChild(img);
+      document.getElementById('filmCaption').textContent = photo.caption || 'Birlikte biriktirdiğimiz güzel anlar…';
+      document.querySelectorAll('#filmProgress span').forEach((bar, i) => bar.classList.toggle('active', i === filmIndex));
+    }
+
+    function startFilm() {
+      stopFilm();
+      if (filmPhotos.length < 2) return;
+      filmPlaying = true;
+      document.getElementById('filmPlayPause').textContent = 'Duraklat';
+      filmTimer = setInterval(() => showFilmPhoto(filmIndex + 1), 4200);
+    }
+
+    function openMilestoneModal(monthNum) {
+      document.getElementById('milestoneModalTitle').textContent = `🎬 ${monthNum}. Ayımızın Fragmanı`;
+      document.getElementById('milestoneModalSub').textContent = `Birlikte ${monthNum} ay… İşte bu ayın güzel anıları.`;
+
+      const start = new Date((settings.start || getLocalDateString()) + 'T00:00:00');
+      const rangeStart = getMonthBoundary(start, monthNum - 1);
+      const rangeEnd = getMonthBoundary(start, monthNum);
+      filmPhotos = diary.filter(item => item.photo && item.date).filter(item => {
+        const date = new Date(item.date + 'T00:00:00');
+        return !isNaN(date.getTime()) && date >= rangeStart && date < rangeEnd;
+      }).map(item => ({
+        url: item.photo,
+        caption: [item.date ? new Date(item.date + 'T00:00:00').toLocaleDateString('tr-TR', { day:'numeric', month:'long' }) : '', item.text || item.note || 'Güzel bir anımız…'].filter(Boolean).join(' · '),
+        date: item.date || ''
+      })).sort((a, b) => a.date.localeCompare(b.date));
+
+      filmIndex = 0;
+      const stage = document.getElementById('milestoneModalPhotos');
+      const progress = document.getElementById('filmProgress');
+      progress.innerHTML = '';
+      if (filmPhotos.length) {
+        filmPhotos.forEach(() => progress.appendChild(document.createElement('span')));
+        showFilmPhoto(0);
+        startFilm();
       } else {
-        photosContainer.innerHTML = '<p style="color:var(--text-soft); font-size:0.85rem;">Henüz fotoğraf eklenmemiş ama kalplerimiz bir! 💖</p>';
+        stage.innerHTML = '<div class="film-empty">Bu ay günlüğe fotoğraf eklenmemiş. Bir sonraki fragmanda daha çok anı biriktirelim. 💗</div>';
+        document.getElementById('filmCaption').textContent = 'Her güzel an, bizim hikâyemizin bir parçası.';
+        stopFilm();
       }
-      
       document.getElementById('milestoneModalBack').classList.add('open');
       triggerConfetti();
     }
 
+    document.getElementById('filmPrev').addEventListener('click', () => showFilmPhoto(filmIndex - 1));
+    document.getElementById('filmNext').addEventListener('click', () => showFilmPhoto(filmIndex + 1));
+    document.getElementById('filmPlayPause').addEventListener('click', () => {
+      if (filmPlaying) stopFilm();
+      else startFilm();
+    });
+    document.getElementById('replayMonthTrailer').addEventListener('click', () => {
+      const monthToReplay = Math.max(0, lastCelebratedMonth);
+      if (monthToReplay > 0) openMilestoneModal(monthToReplay);
+    });
+
     document.getElementById('closeMilestoneModal').onclick = () => {
+      stopFilm();
       document.getElementById('milestoneModalBack').classList.remove('open');
     };
+    document.getElementById('milestoneModalBack').addEventListener('click', event => {
+      if (event.target.id === 'milestoneModalBack') {
+        stopFilm();
+        event.currentTarget.classList.remove('open');
+      }
+    });
 
     function updateMilestones(start, now) {
+      // Firestore günlük kayıtları yüklenmeden fragmanı açma; aksi hâlde ilk açılışta boş görünür.
+      if (!diaryLoaded) return;
+
       let y = now.getFullYear() - start.getFullYear();
       let mo = now.getMonth() - start.getMonth();
       let totalMonthsPassed = y * 12 + mo;
@@ -993,6 +1079,7 @@
       document.getElementById('milestoneBar').style.width = `${progress.toFixed(1)}%`;
       document.getElementById('milestoneStart').textContent = `${totalMonthsPassed}. Ay Tamamlandı`;
       document.getElementById('milestoneEnd').textContent = `${daysLeft} Gün Kaldı (%${Math.floor(progress)})`;
+      document.getElementById('replayMonthTrailer').hidden = lastCelebratedMonth < 1;
 
       if (lastCelebratedMonth === -999) {
         lastCelebratedMonth = totalMonthsPassed;
@@ -1001,6 +1088,7 @@
         openMilestoneModal(totalMonthsPassed);
         lastCelebratedMonth = totalMonthsPassed;
         localStorage.setItem('lastCelebratedMonth', totalMonthsPassed);
+        document.getElementById('replayMonthTrailer').hidden = totalMonthsPassed < 1;
       }
     }
 
@@ -1452,7 +1540,9 @@
 
     onSnapshot(entriesCol, (snap) => {
       diary = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      diaryLoaded = true;
       renderDiary();
+      tick();
       renderPhotoGallery();
       renderMusicGallery();
     });
